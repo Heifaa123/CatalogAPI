@@ -30,15 +30,15 @@ app.MapGet("/health", () => Results.Ok(new { status = "Healthy", timestamp = Dat
    .WithName("HealthCheck");
 
 // Endpoints produits
-app.MapGet("/api/products", async (AppDbContext db) =>
+app.MapGet("/api/get-all-products", async (AppDbContext db) =>
     await db.Products.AsNoTracking().ToListAsync())
    .WithName("GetAllProducts");
 
-app.MapPost("/api/products", async (Product product, AppDbContext db) =>
+app.MapPost("/api/create-product", async (Product product, AppDbContext db) =>
 {
     db.Products.Add(product);
     await db.SaveChangesAsync();
-    return Results.Created($"/api/products/{product.Id}", product);
+    return Results.Created($"/api/get-product/{product.Id}", product);
 }).WithName("CreateProduct");
 
 app.MapGet("/api/get-product/{id:int}", async (int id, AppDbContext db) =>
